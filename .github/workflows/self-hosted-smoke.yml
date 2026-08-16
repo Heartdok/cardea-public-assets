@@ -1,0 +1,29 @@
+name: self-hosted smoke
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: [self-hosted, grok-bot]
+    steps:
+      - name: hello
+        run: echo "hello from grok-bot-box"
+      - name: uname
+        run: uname -a
+      - name: leftover
+        run: |
+          if command -v leftover >/dev/null 2>&1; then
+            leftover version
+          elif [ -x /home/box/.local/bin/lefthook ]; then
+            /home/box/.local/bin/lefthook version
+          else
+            echo "lefthook not on PATH"
+            true
+          fi
